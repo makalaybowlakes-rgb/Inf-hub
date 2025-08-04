@@ -1,0 +1,241 @@
+--🔑 KEY SYSTEM
+local correctKey = "NISHANTPAPA"
+
+local KeyGui = Instance.new("ScreenGui", game.CoreGui)
+KeyGui.Name = "KeySystem"
+
+local KeyFrame = Instance.new("Frame", KeyGui)
+KeyFrame.Size = UDim2.new(0, 300, 0, 150)
+KeyFrame.Position = UDim2.new(0.5, -150, 0.5, -75)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+
+Instance.new("UICorner", KeyFrame)
+
+local KeyLabel = Instance.new("TextLabel", KeyFrame)
+KeyLabel.Size = UDim2.new(1, 0, 0, 40)
+KeyLabel.Text = "🔑 Enter Key to Access Nishant Papa GUI"
+KeyLabel.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+KeyLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyLabel.Font = Enum.Font.GothamBold
+KeyLabel.TextSize = 16
+
+local KeyBox = Instance.new("TextBox", KeyFrame)
+KeyBox.Size = UDim2.new(0.8, 0, 0, 30)
+KeyBox.Position = UDim2.new(0.1, 0, 0.4, 0)
+KeyBox.PlaceholderText = "Enter Key Here"
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextSize = 14
+KeyBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+KeyBox.TextColor3 = Color3.fromRGB(0, 255, 0)
+
+local Submit = Instance.new("TextButton", KeyFrame)
+Submit.Size = UDim2.new(0.5, 0, 0, 30)
+Submit.Position = UDim2.new(0.25, 0, 0.7, 0)
+Submit.Text = "Submit ✅"
+Submit.Font = Enum.Font.GothamBold
+Submit.TextSize = 14
+Submit.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Submit.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local ErrorLabel = Instance.new("TextLabel", KeyFrame)
+ErrorLabel.Size = UDim2.new(1, 0, 0, 20)
+ErrorLabel.Position = UDim2.new(0, 0, 1, -20)
+ErrorLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+ErrorLabel.BackgroundTransparency = 1
+ErrorLabel.TextSize = 12
+ErrorLabel.Text = ""
+
+Submit.MouseButton1Click:Connect(function()
+    if KeyBox.Text == correctKey then
+        KeyGui:Destroy()
+
+--👇 Your Full Nishant Papa GUI Starts Here 👇
+local SGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local Title = Instance.new("TextLabel")
+local Close = Instance.new("TextButton")
+local Minimize = Instance.new("TextButton")
+local Tabs = {Fly = {}, Speed = {}, Theme = {}, Scripts = {}}
+
+SGui.Name = "NishantPapaGUI"
+SGui.Parent = game.CoreGui
+SGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = SGui
+Frame.Active = true
+Frame.Draggable = true
+Frame.Size = UDim2.new(0, 400, 0, 300)
+Frame.Position = UDim2.new(0.3, 0, 0.3, 0)
+Frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+UICorner.Parent = Frame
+
+Title.Parent = Frame
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Position = UDim2.new(0, 0, 0, 0)
+Title.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+Title.Text = "Nishant Papa 👑"
+Title.Font = Enum.Font.GothamBold
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 16
+
+Close.Parent = Frame
+Close.Position = UDim2.new(1, -30, 0, 0)
+Close.Size = UDim2.new(0, 30, 0, 30)
+Close.Text = "X"
+Close.Font = Enum.Font.GothamBold
+Close.TextSize = 16
+Close.TextColor3 = Color3.fromRGB(255, 100, 100)
+Close.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+Close.MouseButton1Click:Connect(function()
+    SGui:Destroy()
+end)
+
+Minimize.Parent = Frame
+Minimize.Position = UDim2.new(1, -60, 0, 0)
+Minimize.Size = UDim2.new(0, 30, 0, 30)
+Minimize.Text = "-"
+Minimize.Font = Enum.Font.GothamBold
+Minimize.TextSize = 16
+Minimize.TextColor3 = Color3.fromRGB(255, 255, 0)
+Minimize.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+
+local minimized = false
+Minimize.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    if minimized then
+        Title.Visible = true
+        Close.Visible = false
+        for _, v in pairs(Tabs) do
+            v.Button.Visible = false
+            v.Page.Visible = false
+        end
+        Frame.Size = UDim2.new(0, 400, 0, 30)
+        Minimize.Text = "🔼"
+    else
+        Title.Visible = true
+        Close.Visible = true
+        Frame.Size = UDim2.new(0, 400, 0, 300)
+        Minimize.Text = "-"
+        for _, v in pairs(Tabs) do
+            v.Button.Visible = true
+        end
+        Tabs.Fly.Page.Visible = true
+    end
+end)
+
+local function createTab(name, pos)
+    local btn = Instance.new("TextButton")
+    btn.Parent = Frame
+    btn.Size = UDim2.new(0, 95, 0, 30)
+    btn.Position = pos
+    btn.Text = name
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 14
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+
+    local page = Instance.new("Frame")
+    page.Parent = Frame
+    page.Position = UDim2.new(0, 0, 0, 60)
+    page.Size = UDim2.new(1, 0, 1, -60)
+    page.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    page.Visible = false
+
+    return btn, page
+end
+
+Tabs.Fly.Button, Tabs.Fly.Page = createTab("Fly", UDim2.new(0, 0, 0, 30))
+Tabs.Speed.Button, Tabs.Speed.Page = createTab("Speed", UDim2.new(0, 100, 0, 30))
+Tabs.Theme.Button, Tabs.Theme.Page = createTab("Theme", UDim2.new(0, 200, 0, 30))
+Tabs.Scripts.Button, Tabs.Scripts.Page = createTab("Scripts", UDim2.new(0, 300, 0, 30))
+
+for _, v in pairs(Tabs) do v.Page.Visible = false end
+Tabs.Fly.Page.Visible = true
+
+for _, v in pairs(Tabs) do
+    v.Button.MouseButton1Click:Connect(function()
+        for _, x in pairs(Tabs) do x.Page.Visible = false end
+        v.Page.Visible = true
+    end)
+end
+
+local FlyBtn = Instance.new("TextButton")
+FlyBtn.Parent = Tabs.Fly.Page
+FlyBtn.Size = UDim2.new(0, 150, 0, 40)
+FlyBtn.Position = UDim2.new(0.3, 0, 0.2, 0)
+FlyBtn.Text = "Activate Fly 🚀"
+FlyBtn.Font = Enum.Font.GothamBold
+FlyBtn.TextSize = 16
+FlyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+FlyBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+FlyBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Gui-Fly-v3-37111"))()
+end)
+
+local SpeedBtn = Instance.new("TextButton")
+SpeedBtn.Parent = Tabs.Speed.Page
+SpeedBtn.Size = UDim2.new(0, 150, 0, 40)
+SpeedBtn.Position = UDim2.new(0.3, 0, 0.2, 0)
+SpeedBtn.Text = "Toggle Speed ⚡"
+SpeedBtn.Font = Enum.Font.GothamBold
+SpeedBtn.TextSize = 16
+SpeedBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+local speed = false
+SpeedBtn.MouseButton1Click:Connect(function()
+    speed = not speed
+    local plr = game.Players.LocalPlayer
+    if plr and plr.Character and plr.Character:FindFirstChild("Humanoid") then
+        plr.Character.Humanoid.WalkSpeed = speed and 50 or 16
+    end
+end)
+
+local ThemeBtn = Instance.new("TextButton")
+ThemeBtn.Parent = Tabs.Theme.Page
+ThemeBtn.Size = UDim2.new(0, 150, 0, 40)
+ThemeBtn.Position = UDim2.new(0.3, 0, 0.2, 0)
+ThemeBtn.Text = "Switch Theme 🌗"
+ThemeBtn.Font = Enum.Font.GothamBold
+ThemeBtn.TextSize = 16
+ThemeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ThemeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+local dark = true
+ThemeBtn.MouseButton1Click:Connect(function()
+    dark = not dark
+    Frame.BackgroundColor3 = dark and Color3.fromRGB(25, 25, 25) or Color3.fromRGB(240, 240, 240)
+end)
+
+local ScriptBox = Instance.new("TextBox")
+ScriptBox.Parent = Tabs.Scripts.Page
+ScriptBox.Size = UDim2.new(0.9, 0, 0.4, 0)
+ScriptBox.Position = UDim2.new(0.05, 0, 0.1, 0)
+ScriptBox.PlaceholderText = "Paste your script here"
+ScriptBox.TextWrapped = true
+ScriptBox.Font = Enum.Font.Code
+ScriptBox.TextSize = 14
+ScriptBox.TextColor3 = Color3.fromRGB(0, 255, 0)
+ScriptBox.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+
+local RunBtn = Instance.new("TextButton")
+RunBtn.Parent = Tabs.Scripts.Page
+RunBtn.Size = UDim2.new(0, 130, 0, 40)
+RunBtn.Position = UDim2.new(0.35, 0, 0.6, 0)
+RunBtn.Text = "Run Script 💻"
+RunBtn.Font = Enum.Font.GothamBold
+RunBtn.TextSize = 16
+RunBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+RunBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+RunBtn.MouseButton1Click:Connect(function()
+    local ok, err = pcall(function() loadstring(ScriptBox.Text)() end)
+    if not ok then warn("Error:", err) end
+end)
+
+--☝ Your GUI ends here
+
+    else
+        ErrorLabel.Text = "❌ Incorrect key!"
+    end
+end)
